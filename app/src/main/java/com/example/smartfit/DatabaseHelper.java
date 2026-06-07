@@ -55,7 +55,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             }
             return sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            return password;
+            throw new RuntimeException("SHA-256 not available", e);
         }
     }
 

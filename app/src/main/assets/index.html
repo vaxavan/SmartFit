@@ -336,6 +336,7 @@
 
     function onPoseResults(results) {
         if (loadingScreen.style.display !== 'none') {
+            clearTimeout(loadingTimeout);
             loadingScreen.style.display = 'none';
         }
 
@@ -371,7 +372,16 @@
         height: 720
     });
 
+    const loadingTimeout = setTimeout(() => {
+        if (loadingScreen.style.display !== 'none') {
+            loadingScreen.innerHTML =
+                '<p style="color:#ff3366;font-size:18px;text-align:center;padding:20px">' +
+                '⚠️ Не удалось загрузить нейросеть.<br>Проверьте подключение к интернету и перезапустите упражнение.</p>';
+        }
+    }, 15000);
+
     camera.start().catch(() => {
+        clearTimeout(loadingTimeout);
         alert('Камера заблокирована или используется в другом приложении!');
     });
 
