@@ -10,7 +10,7 @@
         android:id="@+id/tvHello"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Привет!"
+        android:text="@string/menu_profile"
         android:textColor="@color/text_main"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -31,7 +31,7 @@
 
         <View android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/button_bg"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Мой Профиль" android:textColor="@color/text_main" android:textSize="18sp" android:layout_marginStart="20dp"/>
+            android:text="@string/menu_profile" android:textColor="@color/text_main" android:textSize="18sp" android:layout_marginStart="20dp"/>
     </LinearLayout>
 
     <LinearLayout
@@ -47,7 +47,7 @@
 
         <View android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/button_bg"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Тренировки" android:textColor="@color/text_main" android:textSize="18sp" android:layout_marginStart="20dp"/>
+            android:text="@string/menu_workouts" android:textColor="@color/text_main" android:textSize="18sp" android:layout_marginStart="20dp"/>
     </LinearLayout>
 
 </LinearLayout>

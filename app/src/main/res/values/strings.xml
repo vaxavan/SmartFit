@@ -1,3 +1,43 @@
 <resources>
     <string name="app_name">SmartFit</string>
+
+    <!-- Main screen -->
+    <string name="welcome_to">Добро пожаловать в</string>
+    <string name="app_brand">Smart Fit</string>
+    <string name="btn_login">Войти</string>
+    <string name="btn_register">Регистрация</string>
+
+    <!-- Login screen -->
+    <string name="title_login">Вход</string>
+    <string name="hint_username">Логин</string>
+    <string name="hint_password">Пароль</string>
+
+    <!-- Register screen -->
+    <string name="title_register">Регистрация</string>
+    <string name="hint_create_username">Придумайте логин</string>
+    <string name="hint_create_password">Придумайте пароль</string>
+    <string name="btn_register_action">Зарегистрироваться</string>
+
+    <!-- Home screen -->
+    <string name="menu_profile">Мой Профиль</string>
+    <string name="menu_workouts">Тренировки</string>
+
+    <!-- Profile screen -->
+    <string name="title_profile">Профиль</string>
+    <string name="label_username">Имя пользователя:</string>
+    <string name="btn_logout">Выйти из аккаунта</string>
+
+    <!-- Training history -->
+    <string name="title_my_workouts">Мои тренировки</string>
+    <string name="btn_new_workout">Начать новую тренировку</string>
+
+    <!-- Exercise list -->
+    <string name="title_select_exercise">Выберите упражнение</string>
+    <string name="exercise_squats">Приседания</string>
+    <string name="exercise_squats_desc">3 подхода по 12 повторений</string>
+    <string name="exercise_shoulders">Махи плечами</string>
+    <string name="exercise_shoulders_desc">Подъём рук через стороны до уровня плеч</string>
+    <string name="exercise_biceps">Бицепс</string>
+    <string name="exercise_biceps_desc">Подъем штанги или гантелей</string>
+    <string name="btn_finish_workout">Завершить тренировку</string>
 </resources>

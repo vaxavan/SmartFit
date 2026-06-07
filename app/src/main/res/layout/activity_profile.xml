@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Профиль"
+        android:text="@string/title_profile"
         android:textColor="@color/text_main"
         android:textSize="28sp"
         android:textStyle="bold"
@@ -35,7 +35,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Имя пользователя:"
+            android:text="@string/label_username"
             android:textColor="@color/text_secondary"
             android:textSize="14sp"/>
 
@@ -43,7 +43,6 @@
             android:id="@+id/tvProfileName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:textColor="@color/text_main"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -54,8 +53,9 @@
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:layout_marginTop="40dp"  android:background="@drawable/button_bg"
-        android:text="Выйти из аккаунта"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/button_bg"
+        android:text="@string/btn_logout"
         android:textAllCaps="false"
         android:textColor="@color/text_main" />
 </LinearLayout>

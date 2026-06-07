@@ -14,7 +14,7 @@
             android:id="@+id/tvWorkoutTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Выберите упражнение"
+            android:text="@string/title_select_exercise"
             android:textColor="@color/text_main"
             android:textSize="28sp"
             android:textStyle="bold"
@@ -35,7 +35,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Приседания"
+                android:text="@string/exercise_squats"
                 android:textColor="@color/text_main"
                 android:textSize="20sp"
                 android:textStyle="bold"/>
@@ -43,7 +43,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3 подхода по 12 повторений"
+                android:text="@string/exercise_squats_desc"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
@@ -63,7 +63,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Махи плечами"
+                android:text="@string/exercise_shoulders"
                 android:textColor="@color/text_main"
                 android:textSize="20sp"
                 android:textStyle="bold"/>
@@ -71,7 +71,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Подъём рук через стороны до уровня плеч"
+                android:text="@string/exercise_shoulders_desc"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
@@ -91,7 +91,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Бицепс"
+                android:text="@string/exercise_biceps"
                 android:textColor="@color/text_main"
                 android:textSize="20sp"
                 android:textStyle="bold"/>
@@ -99,7 +99,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Подъем штанги или гантелей"
+                android:text="@string/exercise_biceps_desc"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
@@ -112,7 +112,7 @@
             android:layout_height="60dp"
             android:layout_marginTop="24dp"
             android:background="@drawable/button_bg"
-            android:text="Завершить тренировку"
+            android:text="@string/btn_finish_workout"
             android:textAllCaps="false"
             android:textColor="@color/text_main" />
     </LinearLayout>
