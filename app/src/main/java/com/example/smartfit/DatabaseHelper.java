@@ -5,13 +5,15 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     public DatabaseHelper(Context context) {
-        super(context, "UserDB", null, 2);
+        super(context, "UserDB", null, 3);
     }
 
     @Override
@@ -29,7 +31,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
-
             db.execSQL("CREATE TABLE IF NOT EXISTS workouts(" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "user TEXT, start_date TEXT, status TEXT)");
@@ -38,6 +39,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     "workout_id INTEGER, exercise TEXT, reps INTEGER, " +
                     "FOREIGN KEY(workout_id) REFERENCES workouts(id))");
         }
+        if (oldVersion < 3) {
+            // Clear users so passwords are re-registered with hashing
+            db.execSQL("DELETE FROM users");
+        }
+    }
+
+    private String hashPassword(String password) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] bytes = digest.digest(password.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            return password;
+        }
     }
 
     // ─── users ─────────────────────────────
@@ -45,17 +64,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put("user", u);
-        cv.put("pass", p);
+        cv.put("pass", hashPassword(p));
         long result = db.insert("users", null, cv);
         return result != -1;
     }
 
     public boolean checkLogin(String u, String p) {
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT * FROM users WHERE user=? AND pass=?", new String[]{u, p});
-        boolean exists = c.getCount() > 0;
-        c.close();
-        return exists;
+        Cursor c = db.rawQuery("SELECT * FROM users WHERE user=? AND pass=?",
+                new String[]{u, hashPassword(p)});
+        try {
+            return c.getCount() > 0;
+        } finally {
+            c.close();
+        }
     }
 
     // ─── workouts ─────────────────────────
@@ -78,7 +100,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public Cursor getWorkouts(String user) {
         SQLiteDatabase db = getReadableDatabase();
-        return db.rawQuery("SELECT * FROM workouts WHERE user=? AND status='completed' ORDER BY start_date DESC",
+        return db.rawQuery(
+                "SELECT * FROM workouts WHERE user=? AND status='completed' ORDER BY start_date DESC",
                 new String[]{user});
     }
 
@@ -94,24 +117,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public Cursor getSets(long workoutId) {
         SQLiteDatabase db = getReadableDatabase();
-        return db.rawQuery("SELECT * FROM sets WHERE workout_id=? ORDER BY id", new String[]{String.valueOf(workoutId)});
+        return db.rawQuery("SELECT * FROM sets WHERE workout_id=? ORDER BY id",
+                new String[]{String.valueOf(workoutId)});
     }
 
     public int getExerciseCount(long workoutId) {
         SQLiteDatabase db = getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT COUNT(DISTINCT exercise) FROM sets WHERE workout_id=?", new String[]{String.valueOf(workoutId)});
-        c.moveToFirst();
-        int count = c.getInt(0);
-        c.close();
-        return count;
+        Cursor c = db.rawQuery("SELECT COUNT(DISTINCT exercise) FROM sets WHERE workout_id=?",
+                new String[]{String.valueOf(workoutId)});
+        try {
+            if (c.moveToFirst()) return c.getInt(0);
+            return 0;
+        } finally {
+            c.close();
+        }
     }
 
     public int getTotalReps(long workoutId) {
         SQLiteDatabase db = getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT SUM(reps) FROM sets WHERE workout_id=?", new String[]{String.valueOf(workoutId)});
-        c.moveToFirst();
-        int total = c.getInt(0);
-        c.close();
-        return total;
+        Cursor c = db.rawQuery("SELECT SUM(reps) FROM sets WHERE workout_id=?",
+                new String[]{String.valueOf(workoutId)});
+        try {
+            if (c.moveToFirst()) return c.getInt(0);
+            return 0;
+        } finally {
+            c.close();
+        }
     }
 }

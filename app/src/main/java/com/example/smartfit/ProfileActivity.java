@@ -12,7 +12,9 @@ public class ProfileActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile);
 
         String user = getIntent().getStringExtra("USER_NAME");
-        ((TextView)findViewById(R.id.tvProfileName)).setText(user);
+        if (user == null) user = "";
+
+        ((TextView) findViewById(R.id.tvProfileName)).setText(user);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 

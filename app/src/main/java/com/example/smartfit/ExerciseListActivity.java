@@ -20,6 +20,12 @@ public class ExerciseListActivity extends AppCompatActivity {
         workoutId = getIntent().getLongExtra("WORKOUT_ID", -1);
         currentUser = getIntent().getStringExtra("USER_NAME");
 
+        if (workoutId == -1) {
+            Toast.makeText(this, "Ошибка: не удалось создать тренировку", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
         View[] items = {
                 findViewById(R.id.tvWorkoutTitle),
                 findViewById(R.id.cardSquats),

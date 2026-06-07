@@ -12,17 +12,21 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         String user = getIntent().getStringExtra("USER_NAME");
-        ((TextView)findViewById(R.id.tvHello)).setText("Привет, " + user + "!");
+        if (user == null) user = "";
+
+        ((TextView) findViewById(R.id.tvHello)).setText("Привет, " + user + "!");
+
+        final String userName = user;
 
         findViewById(R.id.btnProfile).setOnClickListener(v -> {
             Intent intent = new Intent(this, ProfileActivity.class);
-            intent.putExtra("USER_NAME", user);
+            intent.putExtra("USER_NAME", userName);
             startActivity(intent);
         });
 
         findViewById(R.id.btnWorkouts).setOnClickListener(v -> {
             Intent intent = new Intent(this, TrainingHistoryActivity.class);
-            intent.putExtra("USER_NAME", user);
+            intent.putExtra("USER_NAME", userName);
             startActivity(intent);
         });
     }
