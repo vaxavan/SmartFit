@@ -15,15 +15,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
 
 public class ExerciseActivity extends AppCompatActivity {
 
     private static final int CAMERA_PERMISSION_CODE = 200;
-    private static final Set<String> ALLOWED_EXERCISE_TYPES =
-            new HashSet<>(Arrays.asList("squat", "shoulders", "biceps"));
 
     private WebView webView;
     private DatabaseHelper db;
@@ -39,7 +34,7 @@ public class ExerciseActivity extends AppCompatActivity {
         workoutId = getIntent().getLongExtra("WORKOUT_ID", -1);
         exerciseType = getIntent().getStringExtra("EXERCISE_TYPE");
 
-        if (workoutId == -1 || exerciseType == null || !ALLOWED_EXERCISE_TYPES.contains(exerciseType)) {
+        if (workoutId == -1 || exerciseType == null) {
             Toast.makeText(this, "Ошибка: неверные параметры упражнения", Toast.LENGTH_LONG).show();
             finish();
             return;

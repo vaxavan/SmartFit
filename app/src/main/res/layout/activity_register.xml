@@ -8,15 +8,15 @@
     android:padding="30dp">
 
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="@string/title_register" android:textColor="@color/text_main" android:textSize="28sp" android:layout_marginBottom="40dp"/>
+        android:text="Регистрация" android:textColor="@color/text_main" android:textSize="28sp" android:layout_marginBottom="40dp"/>
 
     <EditText android:id="@+id/etUserReg" android:layout_width="match_parent" android:layout_height="55dp"
-        android:background="@drawable/edit_text_bg" android:hint="@string/hint_create_username" android:padding="15dp" android:textColor="@color/text_main" android:textColorHint="@color/text_secondary" />
+        android:background="@drawable/edit_text_bg" android:hint="Придумайте логин" android:padding="15dp" android:textColor="@color/text_main" android:textColorHint="@color/text_secondary" />
 
     <EditText android:id="@+id/etPassReg" android:layout_width="match_parent" android:layout_height="55dp"
-        android:layout_marginTop="15dp" android:background="@drawable/edit_text_bg" android:hint="@string/hint_create_password" android:inputType="textPassword"
+        android:layout_marginTop="15dp" android:background="@drawable/edit_text_bg" android:hint="Придумайте пароль" android:inputType="textPassword"
         android:padding="15dp" android:textColor="@color/text_main" android:textColorHint="@color/text_secondary" />
 
     <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="60dp"
-        android:layout_marginTop="30dp" android:background="@drawable/button_bg" android:text="@string/btn_register_action" android:textAllCaps="false" android:textColor="@color/text_main" />
+        android:layout_marginTop="30dp" android:background="@drawable/button_bg" android:text="Зарегистрироваться" android:textAllCaps="false" android:textColor="@color/text_main" />
 </LinearLayout>
