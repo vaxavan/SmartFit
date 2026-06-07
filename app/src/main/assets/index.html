@@ -193,6 +193,8 @@
     const exerciseNameTitle = document.getElementById('exerciseNameTitle');
     const loadingScreen = document.getElementById('loading');
 
+    let loadingTimeout;
+
     const urlParams = new URLSearchParams(window.location.search);
     let currentExercise = urlParams.get('type') || 'squat';
 
@@ -372,7 +374,7 @@
         height: 720
     });
 
-    const loadingTimeout = setTimeout(() => {
+    loadingTimeout = setTimeout(() => {
         if (loadingScreen.style.display !== 'none') {
             loadingScreen.innerHTML =
                 '<p style="color:#ff3366;font-size:18px;text-align:center;padding:20px">' +
